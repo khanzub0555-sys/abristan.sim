@@ -1,0 +1,67 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #0b1622;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #f4f7fa;
+}
+
+#canvas-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none; /* Android pinch/drag smooth rakhne ke liye */
+}
+
+/* Lightweight Glass HUD */
+#top-hud {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none; /* Taaki HUD ke aas-paas map touch block na ho */
+  z-index: 10;
+}
+
+.location-badge, .time-badge {
+  background: rgba(11, 22, 34, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 8px 14px;
+  pointer-events: auto;
+}
+
+#region-crumb, #era-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #8fb8de;
+}
+
+#city-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+#year-display {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f6d365;
+}

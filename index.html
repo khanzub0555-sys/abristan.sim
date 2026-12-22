@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ABRISTAN — Samayun City Simulator</title>
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Three.js modern ES Module setup (GitHub Pages ready) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D World Canvas Container -->
+  <div id="canvas-container"></div>
+
+  <!-- Minimal Top HUD (Android Chrome + PC Friendly) -->
+  <header id="top-hud">
+    <div class="location-badge">
+      <span id="region-crumb">Samayun Region • Samayun Sub-Region</span>
+      <h1 id="city-title">Samayun City</h1>
+    </div>
+
+    <div class="time-badge">
+      <span id="era-label">Founding Era</span>
+      <strong id="year-display">Year 1 • Month 1 • Day 1</strong>
+    </div>
+  </header>
+
+  <!-- Main 3D Entry Script -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
