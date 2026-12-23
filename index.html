@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ABRISTAN — Country & Samayun City Builder</title>
+  <title>ABRISTAN — Samayun City (v5 SimCity Edition)</title>
 
   <style>
     * {
@@ -34,19 +34,16 @@
       background: radial-gradient(circle at 50% 40%, #1c4c73 0%, #0b2239 100%);
       z-index: 20;
     }
-    .screen.active {
-      display: flex;
-    }
+    .screen.active { display: flex; }
 
     .map-header {
       padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(8, 20, 34, 0.82);
+      background: rgba(8, 20, 34, 0.85);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(255,255,255,0.12);
-      z-index: 5;
     }
 
     .map-title-group span {
@@ -56,11 +53,7 @@
       text-transform: uppercase;
       color: #7ec8e3;
     }
-    .map-title-group h1 {
-      font-size: 18px;
-      font-weight: 700;
-      margin-top: 2px;
-    }
+    .map-title-group h1 { font-size: 18px; font-weight: 700; margin-top: 2px; }
 
     .btn-back {
       background: rgba(255,255,255,0.12);
@@ -72,7 +65,6 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-back:active { transform: scale(0.96); }
 
     .map-stage {
       flex: 1;
@@ -80,7 +72,6 @@
       align-items: center;
       justify-content: center;
       padding: 12px;
-      position: relative;
       overflow: hidden;
     }
 
@@ -93,11 +84,11 @@
     }
 
     .region-shape {
-      stroke: rgba(255, 255, 255, 0.7);
+      stroke: rgba(255, 255, 255, 0.72);
       stroke-width: 2.2;
       stroke-dasharray: 6 4;
       cursor: pointer;
-      transition: filter 0.2s, transform 0.2s, stroke-width 0.2s;
+      transition: filter 0.2s, stroke-width 0.2s;
     }
     .region-shape:hover, .region-shape.selected {
       filter: brightness(1.18);
@@ -105,9 +96,7 @@
       stroke-width: 3.5;
       stroke-dasharray: none;
     }
-    .region-shape.locked {
-      opacity: 0.78;
-    }
+    .region-shape.locked { opacity: 0.78; }
 
     .map-label {
       fill: #ffffff;
@@ -115,7 +104,6 @@
       font-size: 15px;
       text-anchor: middle;
       pointer-events: none;
-      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
       paint-order: stroke;
       stroke: rgba(10,20,30,0.75);
       stroke-width: 3.5px;
@@ -134,7 +122,7 @@
     .map-footer-card {
       margin: 0 14px 16px;
       padding: 14px 16px;
-      background: rgba(8, 20, 34, 0.88);
+      background: rgba(8, 20, 34, 0.9);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255,255,255,0.16);
       border-radius: 16px;
@@ -143,16 +131,8 @@
       align-items: center;
       gap: 12px;
     }
-    .card-info h2 {
-      font-size: 16px;
-      color: #ffd166;
-    }
-    .card-info p {
-      font-size: 12px;
-      color: #b9d4ec;
-      margin-top: 3px;
-      line-height: 1.35;
-    }
+    .card-info h2 { font-size: 16px; color: #ffd166; }
+    .card-info p { font-size: 12px; color: #b9d4ec; margin-top: 3px; line-height: 1.35; }
     .btn-primary {
       background: linear-gradient(135deg, #2ecc71, #27ae60);
       color: #fff;
@@ -165,13 +145,7 @@
       cursor: pointer;
       box-shadow: 0 4px 14px rgba(46, 204, 113, 0.35);
     }
-    .btn-primary:disabled {
-      background: #475569;
-      color: #94a3b8;
-      box-shadow: none;
-      cursor: not-allowed;
-    }
-    .btn-primary:active:not(:disabled) { transform: scale(0.96); }
+    .btn-primary:disabled { background: #475569; color: #94a3b8; box-shadow: none; cursor: not-allowed; }
 
     /* ================= LEVEL 3: 3D CITY BUILDER ================= */
     #city-screen {
@@ -182,9 +156,7 @@
       display: none;
       z-index: 10;
     }
-    #city-screen.active {
-      display: block;
-    }
+    #city-screen.active { display: block; }
 
     #canvas-container {
       position: fixed;
@@ -196,161 +168,179 @@
 
     #top-hud {
       position: fixed;
-      top: 10px;
-      left: 10px;
-      right: 10px;
+      top: 8px;
+      left: 8px;
+      right: 8px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
+      gap: 6px;
       pointer-events: none;
       z-index: 15;
     }
 
     .hud-box {
-      background: rgba(11, 22, 34, 0.82);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(10, 22, 34, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 12px;
-      padding: 8px 12px;
+      padding: 7px 10px;
       pointer-events: auto;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.32);
     }
 
     .breadcrumb-row {
       display: flex;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 3px;
+      gap: 4px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
     }
     .mini-map-btn {
-      background: rgba(126, 200, 227, 0.2);
+      background: rgba(126, 200, 227, 0.18);
       color: #7ec8e3;
-      border: 1px solid rgba(126, 200, 227, 0.4);
+      border: 1px solid rgba(126, 200, 227, 0.35);
       border-radius: 6px;
-      padding: 2px 7px;
-      font-size: 10px;
+      padding: 2px 6px;
+      font-size: 9.5px;
       font-weight: 700;
       cursor: pointer;
     }
+    #btn-cycle-time { background: rgba(246, 211, 101, 0.2); color: #f6d365; border-color: rgba(246, 211, 101, 0.45); }
 
-    #city-title {
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.1;
-    }
-    #city-stats {
-      font-size: 11px;
-      color: #9ad1a3;
-      margin-top: 3px;
-    }
-
-    .time-box {
-      text-align: right;
-    }
-    #era-label {
-      display: block;
-      font-size: 10px;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: #8fb8de;
-    }
-    #year-display {
-      display: block;
+    #city-title { font-size: 14px; font-weight: 700; line-height: 1.1; }
+    .money-line {
       font-size: 12px;
       font-weight: 700;
-      color: #f6d365;
+      color: #ffd166;
       margin-top: 2px;
     }
-    .speed-controls {
+    .stats-row {
       display: flex;
-      justify-content: flex-end;
-      gap: 4px;
-      margin-top: 5px;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 10px;
+      color: #b9e2c4;
+      margin-top: 2px;
     }
+    .stats-row span.warn { color: #ff8a8a; }
+
+    .time-box { text-align: right; min-width: 112px; }
+    #era-label { display: block; font-size: 9px; letter-spacing: 0.4px; text-transform: uppercase; color: #8fb8de; }
+    #year-display { display: block; font-size: 11px; font-weight: 700; color: #f6d365; margin-top: 2px; }
+    #active-block-lbl { display: block; font-size: 9.5px; color: #7ec8e3; margin-top: 2px; }
+    .speed-controls { display: flex; justify-content: flex-end; gap: 3px; margin-top: 4px; }
     .spd-btn {
       background: rgba(255,255,255,0.1);
       color: #fff;
       border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 6px;
-      padding: 2px 7px;
-      font-size: 11px;
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-size: 10px;
       font-weight: 700;
       cursor: pointer;
     }
-    .spd-btn.active {
-      background: #f6d365;
-      color: #0b1622;
-      border-color: #f6d365;
+    .spd-btn.active { background: #f6d365; color: #0b1622; border-color: #f6d365; }
+
+    /* ================= BOTTOM CATEGORY + TOOL DOCK ================= */
+    #dock-wrapper {
+      position: fixed;
+      bottom: 10px;
+      left: 8px;
+      right: 8px;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      pointer-events: none;
     }
 
-    /* Bottom Construction Dock */
+    #cat-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      pointer-events: auto;
+    }
+    #cat-tabs::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      flex: 0 0 auto;
+      background: rgba(10, 22, 34, 0.85);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+    }
+    .cat-tab.active {
+      background: #38bdf8;
+      color: #062133;
+      border-color: #7dd3fc;
+    }
+
     #build-dock {
-      position: fixed;
-      bottom: 12px;
-      left: 10px;
-      right: 10px;
-      background: rgba(11, 22, 34, 0.88);
+      pointer-events: auto;
+      background: rgba(10, 22, 34, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 16px;
-      padding: 8px;
+      border-radius: 14px;
+      padding: 7px;
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      z-index: 15;
       scrollbar-width: none;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.45);
     }
     #build-dock::-webkit-scrollbar { display: none; }
 
     .tool-btn {
       flex: 0 0 auto;
-      min-width: 62px;
+      min-width: 68px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 11px;
-      padding: 7px 8px;
+      border-radius: 10px;
+      padding: 6px 7px;
       color: #e2e8f0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.14s;
     }
-    .tool-btn .ico { font-size: 18px; line-height: 1; }
-    .tool-btn .lbl { font-size: 10px; font-weight: 600; }
-    .tool-btn.active {
-      background: #2ecc71;
-      border-color: #58d68d;
-      color: #071910;
-      transform: translateY(-2px);
-    }
-    .tool-btn.danger.active {
-      background: #e74c3c;
-      border-color: #ff6b6b;
-      color: #fff;
-    }
+    .tool-btn .ico { font-size: 17px; line-height: 1; }
+    .tool-btn .lbl { font-size: 9.5px; font-weight: 700; white-space: nowrap; }
+    .tool-btn .cost { font-size: 8.5px; color: #f6d365; font-weight: 600; }
+    .tool-btn.active { background: #2ecc71; border-color: #58d68d; color: #071910; transform: translateY(-2px); }
+    .tool-btn.active .cost { color: #062814; }
+    .tool-btn.danger.active { background: #e74c3c; border-color: #ff6b6b; color: #fff; }
+    .tool-btn.danger.active .cost { color: #ffe4e4; }
 
-    /* Toast notification */
     #toast {
       position: fixed;
-      top: 94px;
+      top: 108px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(11, 22, 34, 0.92);
+      background: rgba(11, 22, 34, 0.94);
       border: 1px solid #f6d365;
       color: #f6d365;
-      padding: 7px 14px;
+      padding: 6px 14px;
       border-radius: 20px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s;
       z-index: 30;
       white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     #toast.show { opacity: 1; }
   </style>
@@ -370,60 +360,43 @@
   <section id="country-screen" class="screen active">
     <div class="map-header">
       <div class="map-title-group">
-        <span>Level 1 • Mainland Overview (Islands Disabled)</span>
+        <span>Level 1 • Mainland Overview</span>
         <h1>Saltanat-e-Jamhuriya ABRISTAN</h1>
       </div>
     </div>
-
     <div class="map-stage">
-      <!-- Clean Empty Mainland Map of ABRISTAN (5 Regions) -->
       <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
-        <!-- Kohistan (North Mountains) -->
         <path id="reg-kohistan" class="region-shape locked" fill="#b48a64"
           d="M 210 155 C 240 95, 310 60, 410 55 C 480 50, 520 75, 535 105 L 495 165 L 455 190 L 395 180 L 320 215 L 255 210 Z" />
-
-        <!-- Paristan (West Arid/Desert) -->
         <path id="reg-paristan" class="region-shape locked" fill="#d9bd82"
           d="M 210 155 L 255 210 L 320 215 L 330 285 L 350 350 L 305 415 C 230 425, 140 390, 95 315 C 75 265, 110 195, 210 155 Z" />
-
-        <!-- Al Nooriz (Northeast) -->
         <path id="reg-alnooriz" class="region-shape locked" fill="#6fb3a6"
           d="M 535 105 C 610 115, 675 160, 695 235 L 650 250 L 560 225 L 485 225 L 455 190 L 495 165 Z" />
-
-        <!-- Samayun (Central & East Green Plains - ACTIVE) -->
         <path id="reg-samayun" class="region-shape selected" fill="#6da35c"
           d="M 320 215 L 395 180 L 455 190 L 485 225 L 560 225 L 650 250 C 665 300, 650 375, 595 405 L 510 345 L 430 330 L 350 350 L 330 285 Z" />
-
-        <!-- Zanooriz (South Gulf Coast) -->
         <path id="reg-zanooriz" class="region-shape locked" fill="#e08963"
           d="M 350 350 L 430 330 L 510 345 L 595 405 C 555 435, 520 445, 495 430 C 480 395, 415 390, 385 430 C 350 445, 320 435, 305 415 Z" />
-
-        <!-- Subtle Rivers (Empty Natural Terrain) -->
         <path d="M 415 185 Q 430 250, 445 335 L 455 395" fill="none" stroke="#6cc2e8" stroke-width="4" stroke-linecap="round" opacity="0.85" pointer-events="none"/>
         <path d="M 440 240 Q 520 250, 610 310" fill="none" stroke="#6cc2e8" stroke-width="3" stroke-linecap="round" opacity="0.8" pointer-events="none"/>
-        <path d="M 320 240 Q 220 265, 130 295" fill="none" stroke="#6cc2e8" stroke-width="3" stroke-linecap="round" opacity="0.75" pointer-events="none"/>
-
-        <!-- Region Labels -->
         <text x="390" y="130" class="map-label">KOHISTAN</text>
         <text x="215" y="295" class="map-label">PARISTAN</text>
         <text x="580" y="175" class="map-label">AL NOORIZ</text>
         <text x="485" y="285" class="map-label">SAMAYUN</text>
-        <text x="485" y="303" class="map-sublabel">● Active Region (5 Sub-Regions)</text>
+        <text x="485" y="303" class="map-sublabel">● Active (10 Blocks × 5×5 km)</text>
         <text x="435" y="378" class="map-label">ZANOORIZ</text>
         <text x="445" y="425" class="map-sublabel" style="fill:#9ed8f5;">GULF OF ABRIS</text>
       </svg>
     </div>
-
     <div class="map-footer-card">
       <div class="card-info">
         <h2 id="country-card-title">Samayun Region</h2>
-        <p id="country-card-desc">Central & Eastern lush river plains. Divided into 5 Sub-Regions: Centre, Samayun, Zarah, Abriyah, Shaan.</p>
+        <p id="country-card-desc">Central &amp; Eastern river plains. 5 Sub-Regions • Currency: Zed &amp; Fills.</p>
       </div>
       <button id="btn-enter-region" class="btn-primary">Open Region →</button>
     </div>
   </section>
 
-  <!-- ==================== LEVEL 2: SAMAYUN REGION (5 SUB-REGIONS) ==================== -->
+  <!-- ==================== LEVEL 2: SAMAYUN REGION ==================== -->
   <section id="region-screen" class="screen">
     <div class="map-header">
       <div class="map-title-group">
@@ -432,56 +405,30 @@
       </div>
       <button id="btn-back-country" class="btn-back">← ABRISTAN</button>
     </div>
-
     <div class="map-stage">
-      <!-- Clean Empty Sub-Regions Map of Samayun -->
       <svg viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg">
-        <!-- 1. Centre Sub-Region (Madinat-Ul-Fatah - North near Kohistan Border) -->
-        <path id="sub-centre" class="region-shape locked" fill="#5e9650"
-          d="M 270 55 L 420 75 L 455 155 L 330 175 L 255 135 Z" />
-
-        <!-- 2. Zarah Sub-Region (West) -->
-        <path id="sub-zarah" class="region-shape locked" fill="#68a158"
-          d="M 110 175 L 255 135 L 330 175 L 305 280 L 160 320 L 95 250 Z" />
-
-        <!-- 3. Samayun Sub-Region (Core - Samayun City & New Samayun - ACTIVE) -->
-        <path id="sub-samayun" class="region-shape selected" fill="#77b863"
-          d="M 330 175 L 455 155 L 470 290 L 420 400 L 210 415 L 160 320 L 305 280 Z" />
-
-        <!-- 4. Abriyah Sub-Region (South-East Interior) -->
-        <path id="sub-abriyah" class="region-shape locked" fill="#649c54"
-          d="M 455 155 L 560 175 L 575 340 L 505 420 L 420 400 L 470 290 Z" />
-
-        <!-- 5. Shaan Sub-Region (East Coast) -->
-        <path id="sub-shaan" class="region-shape locked" fill="#5b914c"
-          d="M 560 175 L 675 205 C 700 280, 675 375, 610 420 L 505 420 L 575 340 Z" />
-
-        <!-- Rivers flowing through Samayun -->
+        <path id="sub-centre" class="region-shape locked" fill="#5e9650" d="M 270 55 L 420 75 L 455 155 L 330 175 L 255 135 Z" />
+        <path id="sub-zarah" class="region-shape locked" fill="#68a158" d="M 110 175 L 255 135 L 330 175 L 305 280 L 160 320 L 95 250 Z" />
+        <path id="sub-samayun" class="region-shape selected" fill="#77b863" d="M 330 175 L 455 155 L 470 290 L 420 400 L 210 415 L 160 320 L 305 280 Z" />
+        <path id="sub-abriyah" class="region-shape locked" fill="#649c54" d="M 455 155 L 560 175 L 575 340 L 505 420 L 420 400 L 470 290 Z" />
+        <path id="sub-shaan" class="region-shape locked" fill="#5b914c" d="M 560 175 L 675 205 C 700 280, 675 375, 610 420 L 505 420 L 575 340 Z" />
         <path d="M 355 100 Q 370 230, 385 405" fill="none" stroke="#6cc2e8" stroke-width="6" stroke-linecap="round" opacity="0.88" pointer-events="none"/>
-        <path d="M 375 200 Q 490 215, 635 305" fill="none" stroke="#6cc2e8" stroke-width="4" stroke-linecap="round" opacity="0.82" pointer-events="none"/>
-
-        <!-- Sub-Region Labels -->
         <text x="355" y="112" class="map-label">CENTRE</text>
         <text x="355" y="128" class="map-sublabel">Madinat-Ul-Fatah</text>
-
         <text x="205" y="225" class="map-label">ZARAH</text>
         <text x="205" y="241" class="map-sublabel">Zarah City</text>
-
         <text x="340" y="305" class="map-label">SAMAYUN</text>
-        <text x="340" y="323" class="map-sublabel">★ Samayun City (Tap to Build)</text>
-
+        <text x="340" y="323" class="map-sublabel">★ 10 Blocks (5×5 km each)</text>
         <text x="512" y="285" class="map-label">ABRIYAH</text>
         <text x="512" y="301" class="map-sublabel">Abriyah</text>
-
         <text x="625" y="295" class="map-label">SHAAN</text>
         <text x="625" y="311" class="map-sublabel">Shaan City</text>
       </svg>
     </div>
-
     <div class="map-footer-card">
       <div class="card-info">
-        <h2 id="sub-card-title">Samayun Sub-Region</h2>
-        <p id="sub-card-desc">Empty riverfront land for Samayun City. Zoom in to build roads, metro, bridges &amp; towers from Year 1!</p>
+        <h2 id="sub-card-title">Samayun City (10 Blocks)</h2>
+        <p id="sub-card-desc">Full SimCity-style builder: Roads, Highways, 3 Bridges, Upgradeable Houses, Jobs, Services, Electricity, Water &amp; Zed/Fills!</p>
       </div>
       <button id="btn-enter-city" class="btn-primary">Zoom &amp; Build →</button>
     </div>
@@ -496,15 +443,24 @@
         <div class="breadcrumb-row">
           <button id="btn-to-country" class="mini-map-btn">ABRISTAN</button>
           <button id="btn-to-region" class="mini-map-btn">Samayun</button>
-          <button id="btn-clear-city" class="mini-map-btn" style="color:#ff8a8a;border-color:rgba(255,138,138,0.4);">Clear</button>
+          <button id="btn-cycle-time" class="mini-map-btn">☀ Day</button>
+          <button id="btn-clear-city" class="mini-map-btn" style="color:#ff8a8a;border-color:rgba(255,138,138,0.4);">Reset</button>
         </div>
         <h1 id="city-title">Samayun City</h1>
-        <div id="city-stats">Pop: 0 • Roads: 0 • Metro: 0</div>
+        <div class="money-line" id="money-display">Zed 2,500.00 • 0 Fills</div>
+        <div class="stats-row" id="city-stats">
+          <span>👥 0</span>
+          <span>💼 0</span>
+          <span>⚡ 0/0</span>
+          <span>💧 0/0</span>
+          <span>🚗 0</span>
+        </div>
       </div>
 
       <div class="hud-box time-box">
         <span id="era-label">Founding Era</span>
         <strong id="year-display">Y1 • M1 • D1</strong>
+        <span id="active-block-lbl">Block 1 (5×5 km)</span>
         <div class="speed-controls">
           <button class="spd-btn" data-speed="0">⏸</button>
           <button class="spd-btn active" data-speed="1">1x</button>
@@ -514,38 +470,20 @@
       </div>
     </header>
 
-    <div id="toast">Saved!</div>
+    <div id="toast">Welcome to Samayun City!</div>
 
-    <!-- Android & PC Construction Dock -->
-    <nav id="build-dock">
-      <button class="tool-btn active" data-tool="move">
-        <span class="ico">✋</span><span class="lbl">Move</span>
-      </button>
-      <button class="tool-btn" data-tool="road">
-        <span class="ico">🛣️</span><span class="lbl">Road</span>
-      </button>
-      <button class="tool-btn" data-tool="metro">
-        <span class="ico">🚝</span><span class="lbl">Metro</span>
-      </button>
-      <button class="tool-btn" data-tool="station">
-        <span class="ico">🚉</span><span class="lbl">Station</span>
-      </button>
-      <button class="tool-btn" data-tool="house">
-        <span class="ico">🏠</span><span class="lbl">House</span>
-      </button>
-      <button class="tool-btn" data-tool="midrise">
-        <span class="ico">🏢</span><span class="lbl">Apt</span>
-      </button>
-      <button class="tool-btn" data-tool="tower">
-        <span class="ico">🏙️</span><span class="lbl">Tower</span>
-      </button>
-      <button class="tool-btn" data-tool="park">
-        <span class="ico">🌳</span><span class="lbl">Park</span>
-      </button>
-      <button class="tool-btn danger" data-tool="bulldoze">
-        <span class="ico">🚜</span><span class="lbl">Delete</span>
-      </button>
-    </nav>
+    <div id="dock-wrapper">
+      <div id="cat-tabs">
+        <button class="cat-tab active" data-cat="nav">✋ Control</button>
+        <button class="cat-tab" data-cat="roads">🛣️ Roads</button>
+        <button class="cat-tab" data-cat="bridges">🌉 Bridges</button>
+        <button class="cat-tab" data-cat="zones">🏠 Zones</button>
+        <button class="cat-tab" data-cat="nature">🌳 Farm/Park</button>
+        <button class="cat-tab" data-cat="services">🏛️ Services</button>
+        <button class="cat-tab" data-cat="utils">⚡ Utilities</button>
+      </div>
+      <nav id="build-dock"></nav>
+    </div>
   </section>
 
   <script type="module">
@@ -553,196 +491,275 @@
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
     // =========================================================================
-    // 1. NAVIGATION BETWEEN LEVEL 1 (COUNTRY), LEVEL 2 (REGION), LEVEL 3 (CITY)
+    // 1. MAP NAVIGATION
     // =========================================================================
     const countryScreen = document.getElementById('country-screen');
     const regionScreen  = document.getElementById('region-screen');
     const cityScreen    = document.getElementById('city-screen');
-
-    const countryCardTitle = document.getElementById('country-card-title');
-    const countryCardDesc  = document.getElementById('country-card-desc');
-    const btnEnterRegion   = document.getElementById('btn-enter-region');
-
-    const subCardTitle = document.getElementById('sub-card-title');
-    const subCardDesc  = document.getElementById('sub-card-desc');
-    const btnEnterCity = document.getElementById('btn-enter-city');
-
-    let selectedRegion = 'samayun';
-    let selectedSubRegion = 'samayun';
-    let city3DInitialized = false;
+    let selectedRegion = 'samayun', selectedSubRegion = 'samayun', city3DInitialized = false;
 
     const REGION_INFO = {
-      samayun:  { title: 'Samayun Region', desc: 'Central & Eastern lush river plains. Divided into 5 Sub-Regions: Centre, Samayun, Zarah, Abriyah, Shaan.', unlocked: true },
-      kohistan: { title: 'Kohistan Region', desc: 'Northern mountain ranges (Koh-E-Qaf, Koh-E-Nidah). Expansion coming in future phase.', unlocked: false },
-      paristan: { title: 'Paristan Region', desc: 'Western arid plains & Dasht-e-Paristan. Expansion coming in future phase.', unlocked: false },
-      alnooriz: { title: 'Al Nooriz Region', desc: 'Eastern rivers & Al Noor city. Expansion coming in future phase.', unlocked: false },
-      zanooriz: { title: 'Zanooriz Region', desc: 'Southern Gulf of Abris coast (Zariz, Zayraaz, Zaynaaz). Expansion coming in future phase.', unlocked: false }
+      samayun:  { title: 'Samayun Region', desc: 'Central & Eastern river plains. 5 Sub-Regions • Currency: Zed & Fills.', unlocked: true },
+      kohistan: { title: 'Kohistan Region', desc: 'Northern mountain ranges. Coming in next phase.', unlocked: false },
+      paristan: { title: 'Paristan Region', desc: 'Western arid plains & Dasht-e-Paristan. Coming in next phase.', unlocked: false },
+      alnooriz: { title: 'Al Nooriz Region', desc: 'Eastern rivers & Al Noor city. Coming in next phase.', unlocked: false },
+      zanooriz: { title: 'Zanooriz Region', desc: 'Southern Gulf of Abris coast. Coming in next phase.', unlocked: false }
     };
-
     const SUBREGION_INFO = {
-      samayun: { title: 'Samayun Sub-Region', desc: 'Empty riverfront land for Samayun City. Zoom in to build roads, metro, bridges & towers from Year 1!', unlocked: true },
-      centre:  { title: 'Centre Sub-Region', desc: 'Future site of National Capital Madinat-Ul-Fatah (Kohistan border). Unlocks in next expansion.', unlocked: false },
-      zarah:   { title: 'Zarah Sub-Region', desc: 'Western Zarah River basin. Unlocks in next expansion.', unlocked: false },
-      abriyah: { title: 'Abriyah Sub-Region', desc: 'Central-south green belt. Unlocks in next expansion.', unlocked: false },
-      shaan:   { title: 'Shaan Sub-Region', desc: 'Eastern coastal hub (Shaan City). Unlocks in next expansion.', unlocked: false }
+      samayun: { title: 'Samayun City (10 Blocks)', desc: 'Full SimCity-style builder: Roads, Highways, 3 Bridges, Upgradeable Houses, Jobs, Services, Electricity, Water & Zed/Fills!', unlocked: true },
+      centre:  { title: 'Centre Sub-Region', desc: 'Future site of National Capital Madinat-Ul-Fatah.', unlocked: false },
+      zarah:   { title: 'Zarah Sub-Region', desc: 'Western Zarah River basin.', unlocked: false },
+      abriyah: { title: 'Abriyah Sub-Region', desc: 'Central-south green belt.', unlocked: false },
+      shaan:   { title: 'Shaan Sub-Region', desc: 'Eastern coastal hub (Shaan City).', unlocked: false }
     };
 
     Object.keys(REGION_INFO).forEach(id => {
-      const el = document.getElementById('reg-' + id);
-      el.addEventListener('click', () => {
+      document.getElementById('reg-' + id).addEventListener('click', (e) => {
         document.querySelectorAll('#country-screen .region-shape').forEach(s => s.classList.remove('selected'));
-        el.classList.add('selected');
+        e.target.classList.add('selected');
         selectedRegion = id;
         const info = REGION_INFO[id];
-        countryCardTitle.textContent = info.title;
-        countryCardDesc.textContent = info.desc;
-        btnEnterRegion.disabled = !info.unlocked;
-        btnEnterRegion.textContent = info.unlocked ? 'Open Region →' : 'Locked';
+        document.getElementById('country-card-title').textContent = info.title;
+        document.getElementById('country-card-desc').textContent = info.desc;
+        const btn = document.getElementById('btn-enter-region');
+        btn.disabled = !info.unlocked;
+        btn.textContent = info.unlocked ? 'Open Region →' : 'Locked';
       });
     });
 
     Object.keys(SUBREGION_INFO).forEach(id => {
-      const el = document.getElementById('sub-' + id);
-      el.addEventListener('click', () => {
+      document.getElementById('sub-' + id).addEventListener('click', (e) => {
         document.querySelectorAll('#region-screen .region-shape').forEach(s => s.classList.remove('selected'));
-        el.classList.add('selected');
+        e.target.classList.add('selected');
         selectedSubRegion = id;
         const info = SUBREGION_INFO[id];
-        subCardTitle.textContent = info.title;
-        subCardDesc.textContent = info.desc;
-        btnEnterCity.disabled = !info.unlocked;
-        btnEnterCity.textContent = info.unlocked ? 'Zoom & Build →' : 'Locked';
+        document.getElementById('sub-card-title').textContent = info.title;
+        document.getElementById('sub-card-desc').textContent = info.desc;
+        const btn = document.getElementById('btn-enter-city');
+        btn.disabled = !info.unlocked;
+        btn.textContent = info.unlocked ? 'Zoom & Build →' : 'Locked';
       });
     });
 
     function showScreen(target) {
-      countryScreen.classList.remove('active');
-      regionScreen.classList.remove('active');
-      cityScreen.classList.remove('active');
+      [countryScreen, regionScreen, cityScreen].forEach(s => s.classList.remove('active'));
       target.classList.add('active');
     }
-
-    btnEnterRegion.addEventListener('click', () => {
-      if (selectedRegion === 'samayun') showScreen(regionScreen);
-    });
+    document.getElementById('btn-enter-region').addEventListener('click', () => { if (selectedRegion === 'samayun') showScreen(regionScreen); });
     document.getElementById('btn-back-country').addEventListener('click', () => showScreen(countryScreen));
-
-    btnEnterCity.addEventListener('click', () => {
+    document.getElementById('btn-enter-city').addEventListener('click', () => {
       if (selectedSubRegion === 'samayun') {
         showScreen(cityScreen);
-        if (!city3DInitialized) {
-          initCity3D();
-          city3DInitialized = true;
-        }
+        if (!city3DInitialized) { initCity3D(); city3DInitialized = true; }
         onWindowResize();
       }
     });
-
     document.getElementById('btn-to-country').addEventListener('click', () => showScreen(countryScreen));
     document.getElementById('btn-to-region').addEventListener('click', () => showScreen(regionScreen));
 
     // =========================================================================
-    // 2. LEVEL 3: EMPTY SAMAYUN CITY 3D ISOMETRIC BUILDER
+    // 2. TOOL CATALOG (Zed & Fills Economy)
     // =========================================================================
-    const GRID_SIZE = 26;          // 26 x 26 buildable tiles
-    const TILE_SIZE = 4;           // Each tile = 4x4 units
-    const HALF_WORLD = (GRID_SIZE * TILE_SIZE) / 2;
-    const RIVER_COLS = [16, 17, 18]; // Samayun River flows vertically through these columns
+    // 1 Zed = 100 Fills
+    const TOOL_DEFS = {
+      move:          { cat: 'nav', ico: '✋', lbl: 'Move', costZed: 0 },
+      upgrade:       { cat: 'nav', ico: '⬆️', lbl: 'Upgrade', costZed: 60 },
+      bulldoze:      { cat: 'nav', ico: '🚜', lbl: 'Delete', costZed: 2, danger: true },
+
+      road_2:        { cat: 'roads', ico: '🛣️', lbl: '2-Lane Rd', costZed: 10 },
+      road_4:        { cat: 'roads', ico: '══', lbl: '4-Lane Rd', costZed: 22 },
+      road_6:        { cat: 'roads', ico: '≡≡', lbl: '6-Lane Rd', costZed: 38 },
+      hwy_4:         { cat: 'roads', ico: '🚧', lbl: '4L Hwy', costZed: 55 },
+      hwy_6:         { cat: 'roads', ico: '🛣️', lbl: '6L Hwy', costZed: 85 },
+
+      bridge_beam:   { cat: 'bridges', ico: '🌉', lbl: 'Beam Br.', costZed: 45, riverOnly: true },
+      bridge_arch:   { cat: 'bridges', ico: '⌒', lbl: 'Arch Br.', costZed: 95, riverOnly: true },
+      bridge_cable:  { cat: 'bridges', ico: ' suspension'.trim() && '🗼', lbl: 'Cable Br.', costZed: 160, riverOnly: true },
+
+      house:         { cat: 'zones', ico: '🏠', lbl: 'House L1', costZed: 30, pop: 15, power: -1, water: -1, tax: 1.8 },
+      shop:          { cat: 'zones', ico: '🏪', lbl: 'Dukan', costZed: 45, jobs: 18, power: -2, water: -1, tax: 3.5 },
+      factory:       { cat: 'zones', ico: '🏭', lbl: 'Factory', costZed: 85, jobs: 45, power: -5, water: -3, tax: 6.0 },
+      farm:          { cat: 'nature', ico: '🌾', lbl: 'Khet/Farm', costZed: 25, jobs: 12, power: -1, water: -2, tax: 2.2 },
+      park:          { cat: 'nature', ico: '🌳', lbl: 'Park', costZed: 20, tax: -0.2 },
+      forest:        { cat: 'nature', ico: '🌲', lbl: 'Forest', costZed: 15, tax: -0.1 },
+
+      mayor_office:  { cat: 'services', ico: '🏛️', lbl: 'Mayor Off', costZed: 250, jobs: 30, power: -3, water: -2, tax: -2.0 },
+      mayor_house:   { cat: 'services', ico: '🏡', lbl: 'Mayor Hse', costZed: 180, pop: 6, power: -2, water: -2, tax: -1.5 },
+      gov_office:    { cat: 'services', ico: '🏢', lbl: 'Gov Off', costZed: 150, jobs: 40, power: -3, water: -2, tax: -1.5 },
+      hospital:      { cat: 'services', ico: '🏥', lbl: 'Hospital', costZed: 140, jobs: 35, power: -4, water: -4, tax: -2.5 },
+      fire:          { cat: 'services', ico: '🚒', lbl: 'Fire Br.', costZed: 110, jobs: 22, power: -2, water: -3, tax: -1.5 },
+      police:        { cat: 'services', ico: '🚓', lbl: 'Police', costZed: 110, jobs: 25, power: -2, water: -1, tax: -1.5 },
+      school:        { cat: 'services', ico: '🏫', lbl: 'School', costZed: 120, jobs: 20, power: -2, water: -2, tax: -1.8 },
+
+      power_plant:   { cat: 'utils', ico: '⚡', lbl: 'Electric', costZed: 130, jobs: 15, power: 40, water: -2, tax: -2.0 },
+      water_tower:   { cat: 'utils', ico: '💧', lbl: 'Water', costZed: 110, jobs: 10, power: -2, water: 40, tax: -1.5 }
+    };
+
+    const ROAD_TYPES = new Set(['road_2','road_4','road_6','hwy_4','hwy_6','bridge_beam','bridge_arch','bridge_cable']);
+
+    // =========================================================================
+    // 3. 10-BLOCK WORLD (5×2 Blocks, each Block = 5km × 5km = 10×10 tiles)
+    // =========================================================================
+    const BLOCK_COLS = 5;
+    const BLOCK_ROWS = 2;
+    const TILES_PER_BLOCK = 10; // 1 tile = 500m × 500m => 10×10 tiles = 5km × 5km
+    const GRID_W = BLOCK_COLS * TILES_PER_BLOCK; // 50 tiles (25 km wide)
+    const GRID_H = BLOCK_ROWS * TILES_PER_BLOCK; // 20 tiles (10 km tall)
+    const TILE_SIZE = 4;
+    const RIVER_COLS = [24, 25, 26]; // Flows between Block 3/8
 
     let scene, camera, renderer, controls, raycaster;
-    let groundPlane, gridHelper, hoverHighlight;
-    let gridData = {}; // key: "gx,gz" -> { type, mesh }
-    let metroTrains = [];
+    let sunLight, hemiLight, waterTexture;
+    let groundPlane, gridHelper;
+    let gridData = {}; // "gx,gz" -> { type, level, mesh }
+    let cars = [];
+    let glowMaterials = [], lampBulbMaterials = [];
     let currentTool = 'move';
+    let currentCat = 'nav';
+    let timeMode = 0; // 0=Day, 1=Sunset, 2=Night
 
-    // Time Engine State
-    let simDay = 1, simMonth = 1, simYear = 1;
-    let simSpeed = 1;
-    let dayTimer = 0;
+    // Economy (Stored in Fills: 1 Zed = 100 Fills)
+    let balanceFills = 250000; // 2,500.00 Zed starting budget
+    let simDay = 1, simMonth = 1, simYear = 1, simSpeed = 1, dayTimer = 0;
+
+    function formatMoney(fills) {
+      const neg = fills < 0 ? '-' : '';
+      const abs = Math.abs(Math.floor(fills));
+      const zed = Math.floor(abs / 100);
+      const rem = abs % 100;
+      return `${neg}Zed ${zed.toLocaleString()} • ${rem} Fills`;
+    }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.classList.remove('show'), 1800);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2100);
     }
 
-    // --- Procedural Crisp Textures ---
+    function renderDockCategory(cat) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-tab').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+      const dock = document.getElementById('build-dock');
+      dock.innerHTML = '';
+      Object.entries(TOOL_DEFS).forEach(([id, def]) => {
+        if (def.cat !== cat) return;
+        const btn = document.createElement('button');
+        btn.className = `tool-btn${def.danger ? ' danger' : ''}${currentTool === id ? ' active' : ''}`;
+        const costTxt = def.costZed > 0 ? `${def.costZed} Z` : 'Free';
+        btn.innerHTML = `<span class="ico">${def.ico}</span><span class="lbl">${def.lbl}</span><span class="cost">${costTxt}</span>`;
+        btn.addEventListener('click', () => {
+          currentTool = id;
+          document.querySelectorAll('.tool-btn').forEach(x => x.classList.remove('active'));
+          btn.classList.add('active');
+          if (gridHelper) gridHelper.visible = (id !== 'move');
+          if (id === 'upgrade') showToast('House par tap karke Upgrade karein (60 Zed)');
+          else if (id !== 'move') showToast(`Selected: ${def.lbl} (${costTxt})`);
+        });
+        dock.appendChild(btn);
+      });
+    }
+    document.querySelectorAll('.cat-tab').forEach(tab => {
+      tab.addEventListener('click', () => renderDockCategory(tab.dataset.cat));
+    });
+    renderDockCategory('nav');
+
+    // --- Rich Procedural Textures ---
     function createGrassTexture() {
       const c = document.createElement('canvas');
-      c.width = 256; c.height = 256;
+      c.width = 512; c.height = 512;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#538240';
-      ctx.fillRect(0, 0, 256, 256);
-      for (let i = 0; i < 2500; i++) {
-        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(115,165,75,0.22)' : 'rgba(42,72,28,0.22)';
-        ctx.fillRect(Math.random() * 256, Math.random() * 256, 3, 3);
+      ctx.fillStyle = '#5a8f45';
+      ctx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 6500; i++) {
+        const p = Math.random();
+        ctx.fillStyle = p > 0.65 ? 'rgba(130,185,85,0.22)' : (p > 0.3 ? 'rgba(65,110,45,0.22)' : 'rgba(95,145,60,0.18)');
+        ctx.fillRect(Math.random() * 512, Math.random() * 512, 4, 4);
       }
       const tex = new THREE.CanvasTexture(c);
       tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(GRID_SIZE / 2, GRID_SIZE / 2);
+      tex.repeat.set(GRID_W / 4, GRID_H / 4);
       tex.colorSpace = THREE.SRGBColorSpace;
       return tex;
     }
 
-    function createBuildingTexture(baseColor, winColor, rows, cols) {
+    function createWaterTexture() {
       const c = document.createElement('canvas');
-      c.width = 256; c.height = 512;
+      c.width = 256; c.height = 256;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = baseColor;
-      ctx.fillRect(0, 0, 256, 512);
-
-      const rH = 512 / rows, cW = 256 / cols;
-      for (let r = 0; r < rows; r++) {
-        ctx.fillStyle = 'rgba(0,0,0,0.14)';
-        ctx.fillRect(0, r * rH, 256, 3);
-        for (let col = 0; col < cols; col++) {
-          const px = cW * 0.18, py = rH * 0.22;
-          ctx.fillStyle = Math.random() > 0.22 ? winColor : '#243342';
-          ctx.fillRect(col * cW + px, r * rH + py, cW - px * 2, rH - py * 2);
-          ctx.fillStyle = 'rgba(255,255,255,0.18)';
-          ctx.fillRect(col * cW + px, r * rH + py, (cW - px * 2) * 0.4, rH - py * 2);
-        }
+      ctx.fillStyle = '#267fb5';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 160; i++) {
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(140, 215, 250, 0.28)' : 'rgba(18, 78, 125, 0.26)';
+        ctx.beginPath();
+        ctx.ellipse(Math.random() * 256, Math.random() * 256, 18 + Math.random() * 20, 3, 0, 0, Math.PI * 2);
+        ctx.fill();
       }
       const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(2, 12);
       tex.colorSpace = THREE.SRGBColorSpace;
       return tex;
     }
 
-    // Dynamic Road Tile Texture (connects N, S, E, W)
-    function createSmartRoadTexture(n, s, e, w) {
-      const c = document.createElement('canvas');
-      c.width = 128; c.height = 128;
-      const ctx = c.getContext('2d');
+    function createBuildingTextures(baseColor, winColor, rows, cols) {
+      const c = document.createElement('canvas'), e = document.createElement('canvas');
+      c.width = e.width = 256; c.height = e.height = 512;
+      const ctx = c.getContext('2d'), etx = e.getContext('2d');
+      ctx.fillStyle = baseColor; ctx.fillRect(0, 0, 256, 512);
+      etx.fillStyle = '#000'; etx.fillRect(0, 0, 256, 512);
+      const rH = 512 / rows, cW = 256 / cols;
+      for (let r = 0; r < rows; r++) {
+        ctx.fillStyle = 'rgba(0,0,0,0.16)'; ctx.fillRect(0, r * rH, 256, 4);
+        for (let col = 0; col < cols; col++) {
+          const px = cW * 0.16, py = rH * 0.2, ww = cW - px * 2, wh = rH - py * 2;
+          const lit = Math.random() > 0.35;
+          ctx.fillStyle = lit ? winColor : '#243447';
+          ctx.fillRect(col * cW + px, r * rH + py, ww, wh);
+          ctx.fillStyle = 'rgba(255,255,255,0.22)';
+          ctx.fillRect(col * cW + px, r * rH + py, ww * 0.35, wh);
+          if (lit) {
+            etx.fillStyle = Math.random() > 0.45 ? '#ffe399' : '#c7e9ff';
+            etx.fillRect(col * cW + px, r * rH + py, ww, wh);
+          }
+        }
+      }
+      const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace;
+      const emissiveMap = new THREE.CanvasTexture(e); emissiveMap.colorSpace = THREE.SRGBColorSpace;
+      return { map, emissiveMap };
+    }
 
-      // Sidewalk base
-      ctx.fillStyle = '#9aa0a6';
+    function createRoadCanvasTex(type, n, s, e, w) {
+      const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+      const ctx = c.getContext('2d');
+      const isHwy = type.startsWith('hwy');
+      ctx.fillStyle = isHwy ? '#4b5563' : '#adb5bd';
       ctx.fillRect(0, 0, 128, 128);
 
-      // Center asphalt
-      ctx.fillStyle = '#36393f';
-      ctx.fillRect(20, 20, 88, 88);
+      const pad = type === 'road_2' ? 24 : (type === 'road_4' || type === 'hwy_4' ? 14 : 6);
+      const span = 128 - pad * 2;
 
-      if (n) ctx.fillRect(20, 0, 88, 30);
-      if (s) ctx.fillRect(20, 98, 88, 30);
-      if (w) ctx.fillRect(0, 20, 30, 88);
-      if (e) ctx.fillRect(98, 20, 30, 88);
+      ctx.fillStyle = isHwy ? '#1f2937' : '#33363b';
+      ctx.fillRect(pad, pad, span, span);
+      if (n) ctx.fillRect(pad, 0, span, pad + 6);
+      if (s) ctx.fillRect(pad, 128 - pad - 6, span, pad + 6);
+      if (w) ctx.fillRect(0, pad, pad + 6, span);
+      if (e) ctx.fillRect(128 - pad - 6, pad, pad + 6, span);
 
-      // Dashed white lane lines
-      ctx.fillStyle = '#e8eaed';
-      if (n || s) {
-        if (n) ctx.fillRect(62, 6, 4, 24);
-        if (s) ctx.fillRect(62, 98, 4, 24);
-        if (!e && !w) ctx.fillRect(62, 50, 4, 28);
+      // Divider / Lanes
+      ctx.fillStyle = isHwy ? '#facc15' : '#f1f5f9';
+      if (n || s || (!e && !w)) {
+        ctx.fillRect(62, 4, 4, 120);
+        if (type === 'road_4' || type === 'road_6' || isHwy) {
+          ctx.fillStyle = '#e2e8f0';
+          ctx.fillRect(36, 12, 2, 26); ctx.fillRect(36, 54, 2, 26); ctx.fillRect(36, 94, 2, 22);
+          ctx.fillRect(90, 12, 2, 26); ctx.fillRect(90, 54, 2, 26); ctx.fillRect(90, 94, 2, 22);
+        }
       }
       if (e || w) {
-        if (w) ctx.fillRect(6, 62, 24, 4);
-        if (e) ctx.fillRect(98, 62, 24, 4);
-        if (!n && !s) ctx.fillRect(50, 62, 28, 4);
-      }
-      if (!n && !s && !e && !w) {
-        ctx.fillRect(50, 62, 28, 4);
+        ctx.fillStyle = isHwy ? '#facc15' : '#f1f5f9';
+        ctx.fillRect(4, 62, 120, 4);
       }
 
       const tex = new THREE.CanvasTexture(c);
@@ -751,493 +768,577 @@
     }
 
     function gridToWorld(gx, gz) {
-      return {
-        x: (gx - GRID_SIZE / 2 + 0.5) * TILE_SIZE,
-        z: (gz - GRID_SIZE / 2 + 0.5) * TILE_SIZE
-      };
+      return { x: (gx - GRID_W / 2 + 0.5) * TILE_SIZE, z: (gz - GRID_H / 2 + 0.5) * TILE_SIZE };
     }
-
     function worldToGrid(wx, wz) {
-      const gx = Math.floor(wx / TILE_SIZE + GRID_SIZE / 2);
-      const gz = Math.floor(wz / TILE_SIZE + GRID_SIZE / 2);
-      if (gx < 0 || gx >= GRID_SIZE || gz < 0 || gz >= GRID_SIZE) return null;
+      const gx = Math.floor(wx / TILE_SIZE + GRID_W / 2);
+      const gz = Math.floor(wz / TILE_SIZE + GRID_H / 2);
+      if (gx < 0 || gx >= GRID_W || gz < 0 || gz >= GRID_H) return null;
       return { gx, gz };
     }
+    function getBlockNumber(gx, gz) {
+      const bc = Math.floor(gx / TILES_PER_BLOCK);
+      const br = Math.floor(gz / TILES_PER_BLOCK);
+      return br * BLOCK_COLS + bc + 1; // 1 to 10
+    }
+    function isRiver(gx) { return RIVER_COLS.includes(gx); }
 
-    function isRiver(gx) {
-      return RIVER_COLS.includes(gx);
+    function addStreetLamp(group, x, z, yBase = 0) {
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 1.3, 6), new THREE.MeshStandardMaterial({ color: '#1e293b', metalness: 0.6 }));
+      pole.position.set(x, yBase + 0.65, z); group.add(pole);
+      const bulbMat = new THREE.MeshStandardMaterial({
+        color: '#fff3b0', emissive: '#ffd166',
+        emissiveIntensity: timeMode === 2 ? 2.4 : (timeMode === 1 ? 1.0 : 0.05)
+      });
+      lampBulbMaterials.push(bulbMat);
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), bulbMat);
+      bulb.position.set(x, yBase + 1.32, z); group.add(bulb);
     }
 
-    function buildMeshForTile(gx, gz, type) {
+    function addTree(group, x, z, scale = 1, color = '#2b6a1e') {
+      const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.1 * scale, 0.14 * scale, 0.8 * scale, 6), new THREE.MeshStandardMaterial({ color: '#5c4033' }));
+      tr.position.set(x, 0.4 * scale, z); group.add(tr);
+      const cr = new THREE.Mesh(new THREE.DodecahedronGeometry(0.68 * scale, 0), new THREE.MeshStandardMaterial({ color, roughness: 0.9 }));
+      cr.position.set(x, 1.15 * scale, z); cr.castShadow = true; group.add(cr);
+    }
+
+    function buildMeshForTile(gx, gz, type, level = 1) {
       const pos = gridToWorld(gx, gz);
       const group = new THREE.Group();
       group.position.set(pos.x, 0, pos.z);
-
       const onRiver = isRiver(gx);
 
-      if (type === 'road') {
-        const n = gridData[`${gx},${gz - 1}`]?.type === 'road';
-        const s = gridData[`${gx},${gz + 1}`]?.type === 'road';
-        const e = gridData[`${gx + 1},${gz}`]?.type === 'road';
-        const w = gridData[`${gx - 1},${gz}`]?.type === 'road';
+      const isRoadLike = (k) => ROAD_TYPES.has(gridData[k]?.type);
+      const n = isRoadLike(`${gx},${gz - 1}`), s = isRoadLike(`${gx},${gz + 1}`);
+      const e = isRoadLike(`${gx + 1},${gz}`), w = isRoadLike(`${gx - 1},${gz}`);
 
-        const roadMat = new THREE.MeshStandardMaterial({
-          map: createSmartRoadTexture(n, s, e, w),
-          roughness: 0.85
-        });
-
-        if (onRiver) {
-          // Automatic 3D Bridge over Samayun River
-          const deck = new THREE.Mesh(new THREE.BoxGeometry(TILE_SIZE, 0.45, TILE_SIZE), roadMat);
-          deck.position.y = 0.85;
-          deck.castShadow = true;
-          deck.receiveShadow = true;
-          group.add(deck);
-
-          const railMat = new THREE.MeshStandardMaterial({ color: '#6b7280', roughness: 0.7 });
-          [-1.85, 1.85].forEach(rz => {
-            const rail = new THREE.Mesh(new THREE.BoxGeometry(TILE_SIZE, 0.45, 0.2), railMat);
-            rail.position.set(0, 1.25, rz);
-            rail.castShadow = true;
-            group.add(rail);
-          });
-
-          const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.2, 3.6), railMat);
-          pillar.position.y = 0.3;
-          group.add(pillar);
-        } else {
-          const tile = new THREE.Mesh(new THREE.PlaneGeometry(TILE_SIZE, TILE_SIZE), roadMat);
-          tile.rotation.x = -Math.PI / 2;
-          tile.position.y = 0.05;
-          tile.receiveShadow = true;
-          group.add(tile);
+      if (type.startsWith('road_') || type.startsWith('hwy_')) {
+        const roadMat = new THREE.MeshStandardMaterial({ map: createRoadCanvasTex(type, n, s, e, w), roughness: 0.85 });
+        const yOff = type.startsWith('hwy') ? 0.14 : 0.05;
+        const tile = new THREE.Mesh(new THREE.PlaneGeometry(TILE_SIZE, TILE_SIZE), roadMat);
+        tile.rotation.x = -Math.PI / 2; tile.position.y = yOff; tile.receiveShadow = true;
+        group.add(tile);
+        if (type.startsWith('hwy')) {
+          const barrier = new THREE.Mesh(new THREE.BoxGeometry(TILE_SIZE, 0.25, 0.12), new THREE.MeshStandardMaterial({ color: '#94a3b8' }));
+          barrier.position.set(0, 0.22, -1.88); group.add(barrier);
+          const b2 = barrier.clone(); b2.position.z = 1.88; group.add(b2);
         }
+        if ((gx + gz) % 2 === 0) addStreetLamp(group, 1.72, 1.72, yOff);
       }
-      else if (type === 'metro' || type === 'station') {
-        const isMetroLike = (k) => ['metro', 'station'].includes(gridData[k]?.type);
-        const n = isMetroLike(`${gx},${gz - 1}`);
-        const s = isMetroLike(`${gx},${gz + 1}`);
-        const e = isMetroLike(`${gx + 1},${gz}`);
-        const w = isMetroLike(`${gx - 1},${gz}`);
+      else if (type.startsWith('bridge_')) {
+        const roadMat = new THREE.MeshStandardMaterial({ map: createRoadCanvasTex('road_4', n, s, e, w), roughness: 0.85 });
+        const deck = new THREE.Mesh(new THREE.BoxGeometry(TILE_SIZE, 0.45, TILE_SIZE), roadMat);
+        deck.position.y = 1.05; deck.castShadow = true; deck.receiveShadow = true; group.add(deck);
+        const steelMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', metalness: 0.5, roughness: 0.4 });
+        const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.4, 3.6), new THREE.MeshStandardMaterial({ color: '#64748b' }));
+        pillar.position.y = 0.4; group.add(pillar);
 
-        const concreteMat = new THREE.MeshStandardMaterial({ color: '#8d99ae', roughness: 0.8 });
-        const railMat = new THREE.MeshStandardMaterial({ color: '#2b2d42', metalness: 0.5, roughness: 0.4 });
-
-        // Elevated Pillar
-        const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.55, 3.2, 10), concreteMat);
-        pillar.position.y = 1.6;
-        pillar.castShadow = true;
-        group.add(pillar);
-
-        // Elevated Deck
-        const deckW = (e || w || (!n && !s)) ? TILE_SIZE : 2.1;
-        const deckD = (n || s) ? TILE_SIZE : 2.1;
-        const deck = new THREE.Mesh(new THREE.BoxGeometry(deckW, 0.45, deckD), concreteMat);
-        deck.position.y = 3.2;
-        deck.castShadow = true;
-        deck.receiveShadow = true;
-        group.add(deck);
-
-        // Steel Rails
-        const rail = new THREE.Mesh(new THREE.BoxGeometry(deckW * 0.96, 0.14, deckD * 0.65), railMat);
-        rail.position.y = 3.48;
-        group.add(rail);
-
-        if (type === 'station') {
-          // Modern Glass Metro Station Canopy
-          const glassMat = new THREE.MeshStandardMaterial({
-            color: '#48cae4',
-            transparent: true,
-            opacity: 0.72,
-            roughness: 0.2,
-            metalness: 0.2
-          });
-          const canopy = new THREE.Mesh(new THREE.BoxGeometry(3.5, 1.4, 3.5), glassMat);
-          canopy.position.y = 4.2;
-          canopy.castShadow = true;
-          group.add(canopy);
-
-          const roof = new THREE.Mesh(
-            new THREE.BoxGeometry(3.8, 0.2, 3.8),
-            new THREE.MeshStandardMaterial({ color: '#023e8a', roughness: 0.5 })
-          );
-          roof.position.y = 4.95;
-          group.add(roof);
-        }
+        [-1.85, 1.85].forEach(rz => {
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(TILE_SIZE, 0.35, 0.16), steelMat);
+          rail.position.set(0, 1.4, rz); group.add(rail);
+          if (type === 'bridge_arch') {
+            const arch = new THREE.Mesh(new THREE.TorusGeometry(1.9, 0.16, 8, 16, Math.PI), new THREE.MeshStandardMaterial({ color: '#ef4444', metalness: 0.4 }));
+            arch.position.set(0, 1.25, rz); group.add(arch);
+          } else if (type === 'bridge_cable') {
+            const pylon = new THREE.Mesh(new THREE.BoxGeometry(0.32, 4.6, 0.28), new THREE.MeshStandardMaterial({ color: '#e2e8f0', metalness: 0.6 }));
+            pylon.position.set(0, 3.2, rz); pylon.castShadow = true; group.add(pylon);
+            const c1 = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 3.8, 6), steelMat);
+            c1.position.set(-0.95, 3.1, rz); c1.rotation.z = -0.5; group.add(c1);
+            const c2 = c1.clone(); c2.position.x = 0.95; c2.rotation.z = 0.5; group.add(c2);
+          }
+        });
+        addStreetLamp(group, -1.65, -1.65, 1.25);
       }
       else if (type === 'house') {
-        const yard = new THREE.Mesh(
-          new THREE.PlaneGeometry(TILE_SIZE * 0.94, TILE_SIZE * 0.94),
-          new THREE.MeshStandardMaterial({ color: '#5f9148', roughness: 0.95 })
-        );
-        yard.rotation.x = -Math.PI / 2;
-        yard.position.y = 0.03;
-        group.add(yard);
+        const yard = new THREE.Mesh(new THREE.PlaneGeometry(TILE_SIZE * 0.94, TILE_SIZE * 0.94), new THREE.MeshStandardMaterial({ color: '#6ba353', roughness: 0.95 }));
+        yard.rotation.x = -Math.PI / 2; yard.position.y = 0.03; yard.receiveShadow = true; group.add(yard);
 
-        const wallMat = new THREE.MeshStandardMaterial({
-          map: createBuildingTexture('#e8dcc8', '#4a6070', 2, 2),
-          roughness: 0.7
-        });
-        const body = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2.2, 2.5), wallMat);
-        body.position.y = 1.1;
-        body.castShadow = true;
-        body.receiveShadow = true;
-        group.add(body);
-
-        const roof = new THREE.Mesh(
-          new THREE.ConeGeometry(2.1, 1.3, 4),
-          new THREE.MeshStandardMaterial({ color: '#a84a32', roughness: 0.85 })
-        );
-        roof.rotation.y = Math.PI / 4;
-        roof.position.y = 2.85;
-        roof.castShadow = true;
-        group.add(roof);
+        if (level === 1) {
+          const tx = createBuildingTextures('#f3e8d2', '#5b8ea8', 2, 2);
+          const m = new THREE.MeshStandardMaterial({ map: tx.map, emissive: '#ffdf8c', emissiveMap: tx.emissiveMap, emissiveIntensity: timeMode === 2 ? 1.4 : 0 });
+          glowMaterials.push(m);
+          const body = new THREE.Mesh(new THREE.BoxGeometry(2.3, 2.0, 2.3), m);
+          body.position.y = 1.0; body.castShadow = true; group.add(body);
+          const roof = new THREE.Mesh(new THREE.ConeGeometry(2.0, 1.3, 4), new THREE.MeshStandardMaterial({ color: '#b84a39' }));
+          roof.rotation.y = Math.PI / 4; roof.position.y = 2.65; roof.castShadow = true; group.add(roof);
+          addTree(group, 1.35, 1.3, 0.55);
+        } else if (level === 2) {
+          const tx = createBuildingTextures('#d8dee4', '#4f7a96', 6, 4);
+          const m = new THREE.MeshStandardMaterial({ map: tx.map, emissive: '#ffe099', emissiveMap: tx.emissiveMap, emissiveIntensity: timeMode === 2 ? 1.5 : 0 });
+          glowMaterials.push(m);
+          const body = new THREE.Mesh(new THREE.BoxGeometry(3.2, 6.2, 3.2), [m, m, new THREE.MeshStandardMaterial({ color: '#64748b' }), new THREE.MeshStandardMaterial({ color: '#64748b' }), m, m]);
+          body.position.y = 3.1; body.castShadow = true; group.add(body);
+        } else {
+          const tx = createBuildingTextures('#cbd5e1', '#38bdf8', 14, 5);
+          const m = new THREE.MeshStandardMaterial({ map: tx.map, emissive: '#e0f2fe', emissiveMap: tx.emissiveMap, emissiveIntensity: timeMode === 2 ? 1.65 : 0, roughness: 0.35, metalness: 0.2 });
+          glowMaterials.push(m);
+          const h = 14.5;
+          const body = new THREE.Mesh(new THREE.BoxGeometry(3.35, h, 3.35), [m, m, new THREE.MeshStandardMaterial({ color: '#475569' }), new THREE.MeshStandardMaterial({ color: '#475569' }), m, m]);
+          body.position.y = h / 2; body.castShadow = true; group.add(body);
+          const cap = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.2, 2.0), new THREE.MeshStandardMaterial({ color: '#475569' }));
+          cap.position.y = h + 0.6; group.add(cap);
+          const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.14, 2.5, 8), new THREE.MeshStandardMaterial({ color: '#f8fafc', metalness: 0.8 }));
+          spire.position.y = h + 2.4; group.add(spire);
+        }
       }
-      else if (type === 'midrise') {
-        const colors = ['#c29b7c', '#cfd6dc', '#b88b76'];
-        const col = colors[(gx + gz) % colors.length];
-        const sideMat = new THREE.MeshStandardMaterial({
-          map: createBuildingTexture(col, '#4f6d7a', 7, 4),
-          roughness: 0.6
-        });
-        const roofMat = new THREE.MeshStandardMaterial({ color: '#5c646d', roughness: 0.85 });
-        const h = 6.5 + ((gx * 3 + gz) % 3);
-        const body = new THREE.Mesh(new THREE.BoxGeometry(3.3, h, 3.3), [sideMat, sideMat, roofMat, roofMat, sideMat, sideMat]);
-        body.position.y = h / 2;
-        body.castShadow = true;
-        body.receiveShadow = true;
-        group.add(body);
+      else if (type === 'shop') {
+        const tx = createBuildingTextures('#fef3c7', '#0284c7', 3, 3);
+        const m = new THREE.MeshStandardMaterial({ map: tx.map, emissive: '#fde68a', emissiveMap: tx.emissiveMap, emissiveIntensity: timeMode === 2 ? 1.5 : 0 });
+        glowMaterials.push(m);
+        const body = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.8, 3.0), m);
+        body.position.y = 1.4; body.castShadow = true; group.add(body);
+        const awning = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.35, 0.7), new THREE.MeshStandardMaterial({ color: '#ef4444' }));
+        awning.position.set(0, 1.15, 1.75); group.add(awning);
       }
-      else if (type === 'tower') {
-        const styles = [
-          { wall: '#d8dee4', win: '#5b9bd5' },
-          { wall: '#324150', win: '#7ec8e3' },
-          { wall: '#e2e8f0', win: '#4a7c9b' }
-        ];
-        const st = styles[(gx * 7 + gz) % styles.length];
-        const h = 13 + ((gx + gz * 3) % 6);
-        const sideMat = new THREE.MeshStandardMaterial({
-          map: createBuildingTexture(st.wall, st.win, 14, 5),
-          roughness: 0.45
-        });
-        const roofMat = new THREE.MeshStandardMaterial({ color: '#475569', roughness: 0.8 });
-        const body = new THREE.Mesh(new THREE.BoxGeometry(3.4, h, 3.4), [sideMat, sideMat, roofMat, roofMat, sideMat, sideMat]);
-        body.position.y = h / 2;
-        body.castShadow = true;
-        body.receiveShadow = true;
-        group.add(body);
-
-        const cap = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.1, 1.8), roofMat);
-        cap.position.y = h + 0.55;
-        cap.castShadow = true;
-        group.add(cap);
+      else if (type === 'factory') {
+        const body = new THREE.Mesh(new THREE.BoxGeometry(3.5, 2.6, 3.5), new THREE.MeshStandardMaterial({ color: '#78716c', roughness: 0.9 }));
+        body.position.y = 1.3; body.castShadow = true; group.add(body);
+        const chimney = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.38, 4.8, 8), new THREE.MeshStandardMaterial({ color: '#57534e' }));
+        chimney.position.set(-1.0, 2.4, -1.0); chimney.castShadow = true; group.add(chimney);
+      }
+      else if (type === 'farm') {
+        const soil = new THREE.Mesh(new THREE.PlaneGeometry(TILE_SIZE * 0.96, TILE_SIZE * 0.96), new THREE.MeshStandardMaterial({ color: '#8c6239', roughness: 0.98 }));
+        soil.rotation.x = -Math.PI / 2; soil.position.y = 0.03; group.add(soil);
+        for (let i = -1.2; i <= 1.2; i += 0.6) {
+          const row = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.28, 0.28), new THREE.MeshStandardMaterial({ color: '#eab308', roughness: 0.9 }));
+          row.position.set(0, 0.16, i); group.add(row);
+        }
       }
       else if (type === 'park') {
-        const plaza = new THREE.Mesh(
-          new THREE.PlaneGeometry(TILE_SIZE * 0.95, TILE_SIZE * 0.95),
-          new THREE.MeshStandardMaterial({ color: '#4b8f3c', roughness: 0.9 })
-        );
-        plaza.rotation.x = -Math.PI / 2;
-        plaza.position.y = 0.04;
-        group.add(plaza);
-
-        const trunkMat = new THREE.MeshStandardMaterial({ color: '#5c4033' });
-        const leafMat = new THREE.MeshStandardMaterial({ color: '#2f6d21', roughness: 0.9 });
-        [[-0.9, -0.8], [0.9, -0.6], [0, 0.9]].forEach(([tx, tz]) => {
-          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 0.9, 6), trunkMat);
-          trunk.position.set(tx, 0.45, tz);
-          group.add(trunk);
-          const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(0.85, 0), leafMat);
-          crown.position.set(tx, 1.4, tz);
-          crown.castShadow = true;
-          group.add(crown);
-        });
+        const p = new THREE.Mesh(new THREE.PlaneGeometry(TILE_SIZE * 0.95, TILE_SIZE * 0.95), new THREE.MeshStandardMaterial({ color: '#4f9640' }));
+        p.rotation.x = -Math.PI / 2; p.position.y = 0.04; group.add(p);
+        const pond = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.08, 16), new THREE.MeshStandardMaterial({ color: '#38bdf8', roughness: 0.15 }));
+        pond.position.y = 0.06; group.add(pond);
+        addTree(group, -1.1, -1.0, 0.85); addTree(group, 1.1, -0.9, 0.8); addTree(group, -1.0, 1.1, 0.75); addTree(group, 1.1, 1.0, 0.85);
+      }
+      else if (type === 'forest') {
+        const f = new THREE.Mesh(new THREE.PlaneGeometry(TILE_SIZE * 0.98, TILE_SIZE * 0.98), new THREE.MeshStandardMaterial({ color: '#3f6e30' }));
+        f.rotation.x = -Math.PI / 2; f.position.y = 0.03; group.add(f);
+        addTree(group, -1.1, -1.1, 1.1, '#1e4d18'); addTree(group, 1.0, -1.0, 1.0, '#275c20');
+        addTree(group, 0, 0.1, 1.25, '#194014'); addTree(group, -0.9, 1.1, 0.95, '#2b6a1e'); addTree(group, 1.1, 0.95, 1.1, '#1e4d18');
+      }
+      else if (type === 'mayor_office' || type === 'gov_office') {
+        const isMayor = type === 'mayor_office';
+        const body = new THREE.Mesh(new THREE.BoxGeometry(3.6, isMayor ? 4.4 : 5.2, 3.6), new THREE.MeshStandardMaterial({ color: isMayor ? '#f8fafc' : '#e2e8f0', roughness: 0.5 }));
+        body.position.y = isMayor ? 2.2 : 2.6; body.castShadow = true; group.add(body);
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(isMayor ? 1.35 : 0.9, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: isMayor ? '#eab308' : '#0284c7', metalness: 0.5, roughness: 0.3 }));
+        dome.position.y = isMayor ? 4.4 : 5.2; group.add(dome);
+      }
+      else if (type === 'mayor_house') {
+        const body = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.8, 3.0), new THREE.MeshStandardMaterial({ color: '#fef9c3' }));
+        body.position.y = 1.4; body.castShadow = true; group.add(body);
+        const roof = new THREE.Mesh(new THREE.ConeGeometry(2.8, 1.2, 4), new THREE.MeshStandardMaterial({ color: '#b45309' }));
+        roof.rotation.y = Math.PI / 4; roof.position.y = 3.4; group.add(roof);
+        addTree(group, -1.3, 1.3, 0.6); addTree(group, 1.3, 1.3, 0.6);
+      }
+      else if (type === 'hospital') {
+        const body = new THREE.Mesh(new THREE.BoxGeometry(3.5, 5.2, 3.4), new THREE.MeshStandardMaterial({ color: '#f8fafc' }));
+        body.position.y = 2.6; body.castShadow = true; group.add(body);
+        const red = new THREE.MeshStandardMaterial({ color: '#ef4444' });
+        const c1 = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.35, 0.2), red); c1.position.set(0, 3.6, 1.75); group.add(c1);
+        const c2 = new THREE.Mesh(new THREE.BoxGeometry(0.35, 1.2, 0.2), red); c2.position.set(0, 3.6, 1.75); group.add(c2);
+      }
+      else if (type === 'fire') {
+        const body = new THREE.Mesh(new THREE.BoxGeometry(3.4, 3.0, 3.2), new THREE.MeshStandardMaterial({ color: '#dc2626' }));
+        body.position.y = 1.5; body.castShadow = true; group.add(body);
+        const bay = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.5, 0.2), new THREE.MeshStandardMaterial({ color: '#1e293b' }));
+        bay.position.set(0, 0.8, 1.62); group.add(bay);
+      }
+      else if (type === 'police') {
+        const body = new THREE.Mesh(new THREE.BoxGeometry(3.4, 3.2, 3.2), new THREE.MeshStandardMaterial({ color: '#1d4ed8' }));
+        body.position.y = 1.6; body.castShadow = true; group.add(body);
+        const top = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.3, 3.4), new THREE.MeshStandardMaterial({ color: '#f8fafc' }));
+        top.position.y = 3.25; group.add(top);
+      }
+      else if (type === 'school') {
+        const body = new THREE.Mesh(new THREE.BoxGeometry(3.6, 3.2, 3.2), new THREE.MeshStandardMaterial({ color: '#ea580c' }));
+        body.position.y = 1.6; body.castShadow = true; group.add(body);
+        const clock = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.2, 1.1), new THREE.MeshStandardMaterial({ color: '#fed7aa' }));
+        clock.position.y = 3.8; group.add(clock);
+      }
+      else if (type === 'power_plant') {
+        const base = new THREE.Mesh(new THREE.BoxGeometry(3.5, 2.4, 3.5), new THREE.MeshStandardMaterial({ color: '#475569' }));
+        base.position.y = 1.2; base.castShadow = true; group.add(base);
+        const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 1.1, 4.2, 12), new THREE.MeshStandardMaterial({ color: '#cbd5e1' }));
+        tower.position.set(-0.6, 2.1, -0.6); tower.castShadow = true; group.add(tower);
+        const bolt = new THREE.Mesh(new THREE.OctahedronGeometry(0.45), new THREE.MeshStandardMaterial({ color: '#facc15', emissive: '#facc15', emissiveIntensity: 0.9 }));
+        bolt.position.set(1.0, 3.2, 1.0); group.add(bolt);
+      }
+      else if (type === 'water_tower') {
+        const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.9, 3.0, 6), new THREE.MeshStandardMaterial({ color: '#64748b' }));
+        legs.position.y = 1.5; group.add(legs);
+        const tank = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 1.8, 16), new THREE.MeshStandardMaterial({ color: '#0ea5e9', roughness: 0.3 }));
+        tank.position.y = 3.8; tank.castShadow = true; group.add(tank);
       }
 
       return group;
     }
 
+    // --- Live 3D Vehicles ---
+    function syncCarsWithRoads() {
+      cars.forEach(c => scene.remove(c.mesh));
+      cars = [];
+      const roadKeys = Object.keys(gridData).filter(k => ROAD_TYPES.has(gridData[k].type));
+      if (roadKeys.length < 2) return;
+      const maxCars = Math.min(28, Math.floor(roadKeys.length * 0.9));
+      const colors = ['#ef4444', '#f59e0b', '#3b82f6', '#ffffff', '#10b981', '#eab308'];
+
+      for (let i = 0; i < maxCars; i++) {
+        const key = roadKeys[i % roadKeys.length];
+        const [gx, gz] = key.split(',').map(Number);
+        const wp = gridToWorld(gx, gz);
+        const g = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.3, 1.0), new THREE.MeshStandardMaterial({ color: colors[i % colors.length], roughness: 0.3, metalness: 0.3 }));
+        body.position.y = 0.25; body.castShadow = true; g.add(body);
+        const cab = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.24, 0.52), new THREE.MeshStandardMaterial({ color: '#1e293b' }));
+        cab.position.y = 0.48; g.add(cab);
+        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.08, 0.05), new THREE.MeshBasicMaterial({ color: '#fef08a' }));
+        hl.position.set(0, 0.26, 0.51); g.add(hl);
+        g.position.set(wp.x, isRiver(gx) ? 1.3 : 0.08, wp.z);
+        scene.add(g);
+        cars.push({ mesh: g, gx, gz, targetGx: gx, targetGz: gz, progress: 1, speed: 0.9 + Math.random() * 0.7 });
+      }
+    }
+
+    function updateCars(dt) {
+      cars.forEach(car => {
+        if (car.progress >= 1) {
+          car.gx = car.targetGx; car.gz = car.targetGz;
+          const dirs = [[0,-1],[0,1],[-1,0],[1,0]];
+          const valid = dirs.map(([dx,dz]) => ({ nx: car.gx + dx, nz: car.gz + dz })).filter(p => ROAD_TYPES.has(gridData[`${p.nx},${p.nz}`]?.type));
+          if (valid.length > 0) {
+            const nxt = valid[Math.floor(Math.random() * valid.length)];
+            car.targetGx = nxt.nx; car.targetGz = nxt.nz; car.progress = 0;
+          } else return;
+        }
+        car.progress = Math.min(1, car.progress + dt * car.speed);
+        const a = gridToWorld(car.gx, car.gz), b = gridToWorld(car.targetGx, car.targetGz);
+        car.mesh.position.set(
+          a.x + (b.x - a.x) * car.progress,
+          (isRiver(car.gx) || isRiver(car.targetGx)) ? 1.3 : 0.08,
+          a.z + (b.z - a.z) * car.progress
+        );
+        car.mesh.rotation.y = Math.atan2(b.x - a.x, b.z - a.z);
+      });
+    }
+
     function refreshTileAndNeighbors(gx, gz) {
-      const coords = [[gx, gz], [gx, gz - 1], [gx, gz + 1], [gx - 1, gz], [gx + 1, gz]];
-      coords.forEach(([cx, cz]) => {
-        const key = `${cx},${cz}`;
-        if (gridData[key] && ['road', 'metro', 'station'].includes(gridData[key].type)) {
-          scene.remove(gridData[key].mesh);
-          const newMesh = buildMeshForTile(cx, cz, gridData[key].type);
-          scene.add(newMesh);
-          gridData[key].mesh = newMesh;
+      [[gx,gz],[gx,gz-1],[gx,gz+1],[gx-1,gz],[gx+1,gz]].forEach(([cx, cz]) => {
+        const k = `${cx},${cz}`;
+        if (gridData[k] && ROAD_TYPES.has(gridData[k].type)) {
+          scene.remove(gridData[k].mesh);
+          const nm = buildMeshForTile(cx, cz, gridData[k].type, gridData[k].level);
+          scene.add(nm);
+          gridData[k].mesh = nm;
         }
       });
     }
 
-    function placeAtTile(gx, gz, tool, silent = false) {
-      const key = `${gx},${gz}`;
-
-      if (tool === 'bulldoze') {
-        if (gridData[key]) {
-          scene.remove(gridData[key].mesh);
-          delete gridData[key];
-          refreshTileAndNeighbors(gx, gz);
-          updateStatsAndSave(silent);
+    function calcCityMetrics() {
+      let pop = 0, jobs = 0, pProd = 0, pUse = 0, wProd = 0, wUse = 0, netFillsPerDay = 0;
+      Object.values(gridData).forEach(item => {
+        const def = TOOL_DEFS[item.type];
+        if (!def) return;
+        if (item.type === 'house') {
+          const mult = item.level === 3 ? 12 : (item.level === 2 ? 4 : 1);
+          pop += 15 * mult;
+          pUse += 1 * mult;
+          wUse += 1 * mult;
+          netFillsPerDay += Math.round(180 * mult); // Fills
+        } else {
+          if (def.pop) pop += def.pop;
+          if (def.jobs) jobs += def.jobs;
+          if (def.power > 0) pProd += def.power; else if (def.power < 0) pUse += Math.abs(def.power);
+          if (def.water > 0) wProd += def.water; else if (def.water < 0) wUse += Math.abs(def.water);
+          if (def.tax) netFillsPerDay += Math.round(def.tax * 100);
         }
-        return;
-      }
-
-      // River rules: only Road (auto-bridge) or Metro allowed on river
-      if (isRiver(gx) && !['road', 'metro'].includes(tool)) {
-        if (!silent) showToast('River par sirf Road (Bridge) ya Metro ban sakta hai');
-        return;
-      }
-
-      // Replace existing tile if any
-      if (gridData[key]) {
-        scene.remove(gridData[key].mesh);
-        delete gridData[key];
-      }
-
-      const mesh = buildMeshForTile(gx, gz, tool);
-      scene.add(mesh);
-      gridData[key] = { type: tool, mesh };
-
-      refreshTileAndNeighbors(gx, gz);
-      updateStatsAndSave(silent);
+      });
+      return { pop, jobs, pProd, pUse, wProd, wUse, netFillsPerDay };
     }
 
-    function updateStatsAndSave(silent = false) {
-      let pop = 0, roads = 0, metro = 0;
-      const savePayload = {};
-
-      Object.entries(gridData).forEach(([key, val]) => {
-        savePayload[key] = val.type;
-        if (val.type === 'road') roads++;
-        if (val.type === 'metro' || val.type === 'station') metro++;
-        if (val.type === 'house') pop += 12;
-        if (val.type === 'midrise') pop += 65;
-        if (val.type === 'tower') pop += 240;
-      });
-
-      document.getElementById('city-stats').textContent = `Pop: ${pop.toLocaleString()} • Roads: ${roads} • Metro: ${metro}`;
+    function updateHUDAndSave(silent = false) {
+      const m = calcCityMetrics();
+      document.getElementById('money-display').textContent = `${formatMoney(balanceFills)} (${m.netFillsPerDay >= 0 ? '+' : ''}${(m.netFillsPerDay/100).toFixed(0)} Z/d)`;
+      const pWarn = m.pUse > m.pProd ? ' class="warn"' : '';
+      const wWarn = m.wUse > m.wProd ? ' class="warn"' : '';
+      document.getElementById('city-stats').innerHTML =
+        `<span>👥 ${m.pop.toLocaleString()}</span><span>💼 ${m.jobs.toLocaleString()}</span>` +
+        `<span${pWarn}>⚡ ${m.pUse}/${m.pProd}</span><span${wWarn}>💧 ${m.wUse}/${m.wProd}</span><span>🚗 ${cars.length}</span>`;
 
       if (!silent) {
+        const tiles = {};
+        Object.entries(gridData).forEach(([k, v]) => { tiles[k] = { t: v.type, l: v.level }; });
         try {
-          localStorage.setItem('abristan_samayun_v3', JSON.stringify({
-            tiles: savePayload,
-            time: { simDay, simMonth, simYear }
-          }));
+          localStorage.setItem('abristan_samayun_v5', JSON.stringify({ tiles, balanceFills, time: { simDay, simMonth, simYear } }));
         } catch (e) {}
       }
     }
 
+    function placeAtTile(gx, gz, tool, silent = false) {
+      const key = `${gx},${gz}`;
+      const def = TOOL_DEFS[tool];
+      if (!def || tool === 'move') return;
+
+      if (tool === 'bulldoze') {
+        if (!gridData[key]) return;
+        scene.remove(gridData[key].mesh);
+        delete gridData[key];
+        refreshTileAndNeighbors(gx, gz);
+        syncCarsWithRoads();
+        updateHUDAndSave(silent);
+        return;
+      }
+
+      if (tool === 'upgrade') {
+        const existing = gridData[key];
+        if (!existing || existing.type !== 'house') { if (!silent) showToast('Upgrade sirf House par hota hai'); return; }
+        if (existing.level >= 3) { if (!silent) showToast('Yeh Tower max Level 3 hai!'); return; }
+        const cost = def.costZed * 100 * existing.level;
+        if (!silent && balanceFills < cost) { showToast(`Kam paisa! Chahiye ${formatMoney(cost)}`); return; }
+        if (!silent) balanceFills -= cost;
+        existing.level++;
+        scene.remove(existing.mesh);
+        existing.mesh = buildMeshForTile(gx, gz, 'house', existing.level);
+        scene.add(existing.mesh);
+        if (!silent) showToast(`House upgraded to Level ${existing.level}!`);
+        updateHUDAndSave(silent);
+        return;
+      }
+
+      if (isRiver(gx) && !def.riverOnly) {
+        if (!silent) showToast('River par sirf Bridge (Beam/Arch/Cable) ban sakta hai');
+        return;
+      }
+      if (!isRiver(gx) && def.riverOnly) {
+        if (!silent) showToast('Bridge sirf Samayun River ke upar banega');
+        return;
+      }
+
+      const costFills = def.costZed * 100;
+      if (!silent && balanceFills < costFills) {
+        showToast(`Budget kam hai! Chahiye ${formatMoney(costFills)}`);
+        return;
+      }
+      if (!silent) balanceFills -= costFills;
+
+      if (gridData[key]) { scene.remove(gridData[key].mesh); delete gridData[key]; }
+      const mesh = buildMeshForTile(gx, gz, tool, 1);
+      scene.add(mesh);
+      gridData[key] = { type: tool, level: 1, mesh };
+      refreshTileAndNeighbors(gx, gz);
+      if (ROAD_TYPES.has(tool)) syncCarsWithRoads();
+      updateHUDAndSave(silent);
+    }
+
     function loadSavedCity() {
       try {
-        const raw = localStorage.getItem('abristan_samayun_v3');
+        const raw = localStorage.getItem('abristan_samayun_v5');
         if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed.time) {
-          simDay = parsed.time.simDay || 1;
-          simMonth = parsed.time.simMonth || 1;
-          simYear = parsed.time.simYear || 1;
-          updateTimeHUD();
-        }
-        if (parsed.tiles) {
-          Object.entries(parsed.tiles).forEach(([key, type]) => {
-            const [gx, gz] = key.split(',').map(Number);
-            placeAtTile(gx, gz, type, true);
+        const p = JSON.parse(raw);
+        if (typeof p.balanceFills === 'number') balanceFills = p.balanceFills;
+        if (p.time) { simDay = p.time.simDay || 1; simMonth = p.time.simMonth || 1; simYear = p.time.simYear || 1; }
+        if (p.tiles) {
+          Object.entries(p.tiles).forEach(([k, val]) => {
+            const [gx, gz] = k.split(',').map(Number);
+            const t = typeof val === 'string' ? val : val.t;
+            const l = typeof val === 'string' ? 1 : (val.l || 1);
+            const mesh = buildMeshForTile(gx, gz, t, l);
+            scene.add(mesh);
+            gridData[k] = { type: t, level: l, mesh };
           });
+          syncCarsWithRoads();
         }
       } catch (e) {}
     }
 
-    function updateTimeHUD() {
-      const titleEl = document.getElementById('city-title');
-      const eraEl   = document.getElementById('era-label');
-      const dateEl  = document.getElementById('year-display');
-
-      dateEl.textContent = `Y${simYear} • M${simMonth} • D${simDay}`;
-      if (simYear >= 100) {
-        titleEl.textContent = 'Old Samayun';
-        eraEl.textContent = 'Heritage Era • Oldest City';
+    function applyDayNightMode() {
+      const btn = document.getElementById('btn-cycle-time');
+      if (timeMode === 0) {
+        scene.background = new THREE.Color('#a7d0ee'); scene.fog.color = new THREE.Color('#a7d0ee');
+        sunLight.color.set('#fff5e0'); sunLight.intensity = 1.6; sunLight.position.set(55, 85, 38); hemiLight.intensity = 0.88;
+        btn.textContent = '☀ Day';
+      } else if (timeMode === 1) {
+        scene.background = new THREE.Color('#f0a775'); scene.fog.color = new THREE.Color('#f0a775');
+        sunLight.color.set('#ff9955'); sunLight.intensity = 1.3; sunLight.position.set(65, 25, 42); hemiLight.intensity = 0.55;
+        btn.textContent = '🌅 Sunset';
       } else {
-        titleEl.textContent = 'Samayun City';
-        eraEl.textContent = simYear < 25 ? 'Founding Era' : 'Growth Era';
+        scene.background = new THREE.Color('#0f1d30'); scene.fog.color = new THREE.Color('#0f1d30');
+        sunLight.color.set('#6b8cc2'); sunLight.intensity = 0.45; sunLight.position.set(-40, 50, -30); hemiLight.intensity = 0.35;
+        btn.textContent = '🌙 Night';
+      }
+      glowMaterials.forEach(m => { m.emissiveIntensity = timeMode === 2 ? 1.55 : (timeMode === 1 ? 0.45 : 0); });
+      lampBulbMaterials.forEach(m => { m.emissiveIntensity = timeMode === 2 ? 2.4 : (timeMode === 1 ? 1.0 : 0.05); });
+    }
+
+    function updateTimeHUD() {
+      document.getElementById('year-display').textContent = `Y${simYear} • M${simMonth} • D${simDay}`;
+      if (simYear >= 100) {
+        document.getElementById('city-title').textContent = 'Old Samayun';
+        document.getElementById('era-label').textContent = 'Heritage Era • Oldest City';
+      } else {
+        document.getElementById('city-title').textContent = 'Samayun City';
+        document.getElementById('era-label').textContent = simYear < 25 ? 'Founding Era' : 'Growth Era';
       }
     }
 
     function initCity3D() {
       const container = document.getElementById('canvas-container');
       scene = new THREE.Scene();
-      scene.background = new THREE.Color('#a8c9e0');
+      scene.background = new THREE.Color('#a7d0ee');
+      scene.fog = new THREE.FogExp2('#a7d0ee', 0.0028);
 
       renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
       container.appendChild(renderer.domElement);
 
       const aspect = window.innerWidth / window.innerHeight;
-      const frustumSize = 52;
-      camera = new THREE.OrthographicCamera(
-        (-frustumSize * aspect) / 2, (frustumSize * aspect) / 2,
-        frustumSize / 2, -frustumSize / 2, 1, 500
-      );
-      camera.position.set(58, 56, 58);
+      const frustumSize = 56;
+      camera = new THREE.OrthographicCamera((-frustumSize * aspect) / 2, (frustumSize * aspect) / 2, frustumSize / 2, -frustumSize / 2, 1, 600);
+      camera.position.set(60, 58, 60);
       camera.lookAt(0, 0, 0);
 
       controls = new OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = true;
-      controls.dampingFactor = 0.08;
-      controls.minZoom = 0.45;
-      controls.maxZoom = 3.2;
-      controls.maxPolarAngle = Math.PI / 2.25;
-      controls.minPolarAngle = Math.PI / 5;
+      controls.enableDamping = true; controls.dampingFactor = 0.08;
+      controls.minZoom = 0.3; controls.maxZoom = 3.2;
+      controls.maxPolarAngle = Math.PI / 2.25; controls.minPolarAngle = Math.PI / 5;
       controls.screenSpacePanning = false;
       controls.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE };
       controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE };
 
-      // Crisp Daylight Lighting
-      scene.add(new THREE.HemisphereLight('#ffffff', '#4e7a3b', 0.88));
-      const sun = new THREE.DirectionalLight('#fff6e5', 1.55);
-      sun.position.set(45, 78, 32);
-      sun.castShadow = true;
-      sun.shadow.mapSize.width = 2048;
-      sun.shadow.mapSize.height = 2048;
-      const d = 62;
-      sun.shadow.camera.left = -d; sun.shadow.camera.right = d;
-      sun.shadow.camera.top = d;   sun.shadow.camera.bottom = -d;
-      sun.shadow.bias = -0.0005;
-      scene.add(sun);
+      hemiLight = new THREE.HemisphereLight('#d9efff', '#5a8f45', 0.88);
+      scene.add(hemiLight);
+      sunLight = new THREE.DirectionalLight('#fff5e0', 1.6);
+      sunLight.position.set(55, 85, 38);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.width = 2048; sunLight.shadow.mapSize.height = 2048;
+      const d = 110;
+      sunLight.shadow.camera.left = -d; sunLight.shadow.camera.right = d;
+      sunLight.shadow.camera.top = d; sunLight.shadow.camera.bottom = -d;
+      scene.add(sunLight);
 
-      // Empty Green Buildable Ground
+      // 10-Block Terrain (50×20 tiles = 25km × 10km)
       groundPlane = new THREE.Mesh(
-        new THREE.PlaneGeometry(GRID_SIZE * TILE_SIZE, GRID_SIZE * TILE_SIZE),
+        new THREE.PlaneGeometry(GRID_W * TILE_SIZE, GRID_H * TILE_SIZE),
         new THREE.MeshStandardMaterial({ map: createGrassTexture(), roughness: 0.92 })
       );
       groundPlane.rotation.x = -Math.PI / 2;
       groundPlane.receiveShadow = true;
       scene.add(groundPlane);
 
-      // Samayun River (Natural Empty Riverbed)
-      const riverWidth = RIVER_COLS.length * TILE_SIZE;
-      const riverCenterX = ((RIVER_COLS[0] + RIVER_COLS[RIVER_COLS.length - 1]) / 2 - GRID_SIZE / 2 + 0.5) * TILE_SIZE;
-      const riverMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(riverWidth, GRID_SIZE * TILE_SIZE),
-        new THREE.MeshStandardMaterial({ color: '#5fa3d0', roughness: 0.25, metalness: 0.12 })
-      );
-      riverMesh.rotation.x = -Math.PI / 2;
-      riverMesh.position.set(riverCenterX, 0.03, 0);
-      riverMesh.receiveShadow = true;
+      // Draw 10 Block Boundaries (each 5km × 5km)
+      const borderMat = new THREE.LineBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0.5 });
+      for (let bc = 0; bc <= BLOCK_COLS; bc++) {
+        const x = (bc * TILES_PER_BLOCK - GRID_W / 2) * TILE_SIZE;
+        const pts = [new THREE.Vector3(x, 0.08, -GRID_H * TILE_SIZE / 2), new THREE.Vector3(x, 0.08, GRID_H * TILE_SIZE / 2)];
+        scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), borderMat));
+      }
+      for (let br = 0; br <= BLOCK_ROWS; br++) {
+        const z = (br * TILES_PER_BLOCK - GRID_H / 2) * TILE_SIZE;
+        const pts = [new THREE.Vector3(-GRID_W * TILE_SIZE / 2, 0.08, z), new THREE.Vector3(GRID_W * TILE_SIZE / 2, 0.08, z)];
+        scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), borderMat));
+      }
+
+      // Animated Samayun River
+      const rW = RIVER_COLS.length * TILE_SIZE;
+      const rX = ((RIVER_COLS[0] + RIVER_COLS[RIVER_COLS.length - 1]) / 2 - GRID_W / 2 + 0.5) * TILE_SIZE;
+      waterTexture = createWaterTexture();
+      const riverMesh = new THREE.Mesh(new THREE.PlaneGeometry(rW, GRID_H * TILE_SIZE), new THREE.MeshStandardMaterial({ map: waterTexture, roughness: 0.18, metalness: 0.18 }));
+      riverMesh.rotation.x = -Math.PI / 2; riverMesh.position.set(rX, 0.03, 0); riverMesh.receiveShadow = true;
       scene.add(riverMesh);
 
-      // Sandy Banks
-      const bankMat = new THREE.MeshStandardMaterial({ color: '#cbb98d', roughness: 0.95 });
-      [-riverWidth / 2 - 0.5, riverWidth / 2 + 0.5].forEach(offset => {
-        const bank = new THREE.Mesh(new THREE.PlaneGeometry(1.0, GRID_SIZE * TILE_SIZE), bankMat);
-        bank.rotation.x = -Math.PI / 2;
-        bank.position.set(riverCenterX + offset, 0.015, 0);
-        scene.add(bank);
+      const bankMat = new THREE.MeshStandardMaterial({ color: '#d4c397', roughness: 0.95 });
+      [-rW / 2 - 0.5, rW / 2 + 0.5].forEach(off => {
+        const b = new THREE.Mesh(new THREE.PlaneGeometry(1.0, GRID_H * TILE_SIZE), bankMat);
+        b.rotation.x = -Math.PI / 2; b.position.set(rX + off, 0.015, 0); scene.add(b);
       });
 
-      // Subtle Construction Grid (Visible in Build Mode)
-      gridHelper = new THREE.GridHelper(GRID_SIZE * TILE_SIZE, GRID_SIZE, 0xffffff, 0xffffff);
-      gridHelper.material.opacity = 0.22;
-      gridHelper.material.transparent = true;
-      gridHelper.position.y = 0.07;
-      gridHelper.visible = false;
+      // Subtle Build Grid
+      gridHelper = new THREE.GridHelper(GRID_W * TILE_SIZE, GRID_W, 0xffffff, 0xffffff);
+      gridHelper.scale.z = GRID_H / GRID_W;
+      gridHelper.material.opacity = 0.18; gridHelper.material.transparent = true;
+      gridHelper.position.y = 0.06; gridHelper.visible = false;
       scene.add(gridHelper);
 
-      // Tile Tap / Raycasting (Distinguishes Tap vs Camera Drag for Android)
+      // Raycasting Tap
       raycaster = new THREE.Raycaster();
-      let pointerDownPos = { x: 0, y: 0 };
-
-      renderer.domElement.addEventListener('pointerdown', (e) => {
-        pointerDownPos = { x: e.clientX, y: e.clientY };
-      });
-
+      let downPos = { x: 0, y: 0 };
+      renderer.domElement.addEventListener('pointerdown', (e) => { downPos = { x: e.clientX, y: e.clientY }; });
       renderer.domElement.addEventListener('pointerup', (e) => {
         if (currentTool === 'move') return;
-        const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
-        if (dist > 10) return; // User was dragging/panning the map
-
+        if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 12) return;
         const rect = renderer.domElement.getBoundingClientRect();
-        const mouse = new THREE.Vector2(
-          ((e.clientX - rect.left) / rect.width) * 2 - 1,
-          -((e.clientY - rect.top) / rect.height) * 2 + 1
-        );
+        const mouse = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
         raycaster.setFromCamera(mouse, camera);
         const hits = raycaster.intersectObject(groundPlane);
         if (hits.length > 0) {
-          const pt = hits[0].point;
-          const cell = worldToGrid(pt.x, pt.z);
+          const cell = worldToGrid(hits[0].point.x, hits[0].point.z);
           if (cell) placeAtTile(cell.gx, cell.gz, currentTool);
         }
       });
 
-      // Tool Dock Events
-      document.querySelectorAll('.tool-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          currentTool = btn.dataset.tool;
-          gridHelper.visible = (currentTool !== 'move');
-          if (currentTool !== 'move') {
-            showToast(`Tap tile to build: ${btn.querySelector('.lbl').textContent}`);
-          }
-        });
-      });
-
-      // Speed Controls
       document.querySelectorAll('.spd-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.spd-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          simSpeed = Number(btn.dataset.speed);
+          btn.classList.add('active'); simSpeed = Number(btn.dataset.speed);
         });
       });
 
-      // Clear City Button
+      document.getElementById('btn-cycle-time').addEventListener('click', () => {
+        timeMode = (timeMode + 1) % 3; applyDayNightMode();
+      });
+
       document.getElementById('btn-clear-city').addEventListener('click', () => {
-        if (!confirm('Kya aap poora Samayun City khali (reset) karna chahte hain?')) return;
-        Object.values(gridData).forEach(item => scene.remove(item.mesh));
-        gridData = {};
-        simDay = 1; simMonth = 1; simYear = 1;
-        updateTimeHUD();
-        updateStatsAndSave(false);
-        showToast('Samayun City reset ho gaya');
+        if (!confirm('Poora Samayun City reset karein?')) return;
+        Object.values(gridData).forEach(it => scene.remove(it.mesh));
+        gridData = {}; glowMaterials = []; lampBulbMaterials = [];
+        syncCarsWithRoads();
+        balanceFills = 250000; simDay = 1; simMonth = 1; simYear = 1;
+        updateTimeHUD(); updateHUDAndSave(false);
+        showToast('City reset! Budget: Zed 2,500');
       });
 
       loadSavedCity();
       updateTimeHUD();
-
+      updateHUDAndSave(true);
       window.addEventListener('resize', onWindowResize);
 
-      let lastTime = performance.now();
+      let last = performance.now();
       function animate(now) {
         requestAnimationFrame(animate);
-        const dt = (now - lastTime) / 1000;
-        lastTime = now;
+        const dt = Math.min(0.05, (now - last) / 1000); last = now;
+        if (waterTexture) waterTexture.offset.y -= dt * 0.14;
 
-        // Time Loop (Year 1 -> Year 100 Old Samayun)
-        if (simSpeed > 0 && cityScreen.classList.contains('active')) {
-          dayTimer += dt * simSpeed;
-          if (dayTimer >= 0.45) {
-            dayTimer = 0;
-            simDay++;
-            if (simDay > 30) {
-              simDay = 1;
-              simMonth++;
-              if (simMonth > 12) {
-                simMonth = 1;
-                simYear++;
-                if (simYear === 100) {
-                  showToast('🎉 100 Saal Pure! Samayun City ab "Old Samayun" ban gaya!');
-                }
-              }
-            }
-            updateTimeHUD();
-          }
+        // Track active block number under camera target
+        const cCell = worldToGrid(controls.target.x, controls.target.z);
+        if (cCell) {
+          document.getElementById('active-block-lbl').textContent = `Block ${getBlockNumber(cCell.gx, cCell.gz)} (5×5 km)`;
         }
 
+        if (cityScreen.classList.contains('active')) {
+          updateCars(dt);
+          if (simSpeed > 0) {
+            dayTimer += dt * simSpeed;
+            if (dayTimer >= 0.7) {
+              dayTimer = 0;
+              const m = calcCityMetrics();
+              balanceFills += m.netFillsPerDay;
+              simDay++;
+              if (simDay > 30) {
+                simDay = 1; simMonth++;
+                if (simMonth > 12) {
+                  simMonth = 1; simYear++;
+                  if (simYear === 100) showToast('🎉 100 Saal Pure! Ab yeh "Old Samayun" hai!');
+                }
+              }
+              updateTimeHUD();
+              updateHUDAndSave(false);
+            }
+          }
+        }
         controls.update();
         renderer.render(scene, camera);
       }
@@ -1246,12 +1347,9 @@
 
     function onWindowResize() {
       if (!renderer || !camera) return;
-      const frustumSize = 52;
-      const newAspect = window.innerWidth / window.innerHeight;
-      camera.left = (-frustumSize * newAspect) / 2;
-      camera.right = (frustumSize * newAspect) / 2;
-      camera.top = frustumSize / 2;
-      camera.bottom = -frustumSize / 2;
+      const frustumSize = 56, newAspect = window.innerWidth / window.innerHeight;
+      camera.left = (-frustumSize * newAspect) / 2; camera.right = (frustumSize * newAspect) / 2;
+      camera.top = frustumSize / 2; camera.bottom = -frustumSize / 2;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
     }
